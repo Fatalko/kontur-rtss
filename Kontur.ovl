@@ -1,0 +1,398 @@
+[Master]
+Implementation=2
+FontFace=Inter
+FontHeight=-20
+FontWeight=700
+ZoomRatio=1
+[Settings]
+Name=Kontur
+EnvVars=
+RefreshPeriod=500
+LockUserSettings=1
+EmbeddedImage=
+PingAddr=
+[General]
+Sources=13
+Tables=0
+Layers=29
+[Source0]
+Name=CPU load
+Units=%
+Format=%.0f
+Formula=
+Provider=HAL
+ID=CPU usage
+[Source1]
+Name=CPU temp
+Units=°C
+Format=%.0f
+Formula=
+Provider=HAL
+ID=CPU temperature
+[Source2]
+Name=GPU load
+Units=%
+Format=%.0f
+Formula=
+Provider=HAL
+ID=GPU1 usage
+[Source3]
+Name=GPU temp
+Units=°C
+Format=%.0f
+Formula=
+Provider=HAL
+ID=GPU1 temperature
+[Source4]
+Name=VRAM used
+Units=GiB
+Format=%.1f
+Formula=x / 1024
+Provider=HAL
+ID=GPU1 memory usage
+[Source5]
+Name=VramTempHal
+Units=°C
+Format=%.0f
+Formula=
+Provider=HAL
+ID=GPU1 memory temperature
+[Source6]
+Name=VramTempHw
+Units=°C
+Format=%.0f
+Formula=
+Provider=HwInfo
+SensorInst=0
+ReadingType=1
+ReadingName=GPU Memory Junction Temperature,GPU Memory Temperature
+[Source7]
+Name=VramTemp
+Units=°C
+Format=%.0f
+Formula=validate("VramTempHal") ? "VramTempHal" : "VramTempHw"
+Provider=HAL
+ID=Stub
+[Source8]
+Name=HasVramTemp
+Units=
+Format=
+Formula=validate("VramTempHal") || validate("VramTempHw")
+Provider=HAL
+ID=Stub
+[Source9]
+Name=GpuFanRPM
+Units=RPM
+Format=%.0f
+Formula=
+Provider=HAL
+ID=GPU1 fan tachometer
+[Source10]
+Name=HasGpuFanRPM
+Units=
+Format=
+Formula=validate("GpuFanRPM")
+Provider=HAL
+ID=Stub
+[Source11]
+Name=RAM used
+Units=GiB
+Format=%.1f
+Formula=x / 1024
+Provider=HAL
+ID=RAM usage
+[Source12]
+Name=LowFPS
+Units=FPS
+Format=%.0f
+Formula=
+Provider=MSI Afterburner
+SrcId=00000055
+Gpu=FFFFFFFF
+SrcName=
+[Layer0]
+Name=CPU background
+Text=
+PositionX=722
+PositionY=5
+ExtentX=287
+ExtentY=24
+ExtentOrigin=0
+BgndColor=F4112034
+[Layer1]
+Name=GPU background
+Text=
+PositionX=1009
+PositionY=5
+ExtentX=474
+ExtentY=24
+ExtentOrigin=0
+BgndColor=F423172E
+[Layer2]
+Name=FPS background
+Text=
+PositionX=1483
+PositionY=5
+ExtentX=354
+ExtentY=24
+ExtentOrigin=0
+BgndColor=F4111114
+[Layer3]
+Name=CPU label
+Text=CPU
+PositionX=731
+PositionY=8
+ExtentX=33
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=0A84FF
+[Layer4]
+Name=CPU utilization
+Text=%CPU load% %
+PositionX=766
+PositionY=8
+ExtentX=46
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=FFFFFF
+[Layer5]
+Name=CPU load divider
+Text=|
+PositionX=816
+PositionY=8
+ExtentX=6
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=6585AD
+[Layer6]
+Name=CPU temperature
+Text=%CPU temp%°C
+PositionX=826
+PositionY=8
+ExtentX=47
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=FFFFFF,,75,FF9F0A,75,85,FF453A,85,(CPU temp,1)
+[Layer7]
+Name=CPU temperature divider
+Text=|
+PositionX=877
+PositionY=8
+ExtentX=6
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=6585AD
+[Layer8]
+Name=RAM label
+Text=RAM
+PositionX=889
+PositionY=8
+ExtentX=36
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=E5E5EA
+[Layer9]
+Name=RAM usage
+Text=%RAM used% GiB
+PositionX=927
+PositionY=8
+ExtentX=72
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=FFFFFF
+[Layer10]
+Name=GPU label
+Text=GPU
+PositionX=1018
+PositionY=8
+ExtentX=33
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=BF5AF2
+[Layer11]
+Name=GPU utilization
+Text=%GPU load% %
+PositionX=1054
+PositionY=8
+ExtentX=46
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=FFFFFF
+[Layer12]
+Name=GPU load divider
+Text=|
+PositionX=1104
+PositionY=8
+ExtentX=6
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=9273A8
+[Layer13]
+Name=GPU temperature
+Text=%GPU temp%°C
+PositionX=1114
+PositionY=8
+ExtentX=46
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=FFFFFF,,75,FF9F0A,75,85,FF453A,85,(GPU temp,1)
+[Layer14]
+Name=GPU temperature divider
+Text=|
+PositionX=1164
+PositionY=8
+ExtentX=6
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=9273A8
+[Layer15]
+Name=VRAM label
+Text=VRAM
+PositionX=1173
+PositionY=8
+ExtentX=47
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=E5E5EA
+[Layer16]
+Name=VRAM usage
+Text=%VRAM used% GiB
+PositionX=1223
+PositionY=8
+ExtentX=70
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=FFFFFF
+[Layer17]
+Name=VRAM dot
+Text=·
+PositionX=1297
+PositionY=8
+ExtentX=7
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=9273A8
+[Layer18]
+Name=VRAM temperature
+Text=<IF HasVramTemp>%VramTemp%°C<ELSE>--<IF>
+PositionX=1306
+PositionY=8
+ExtentX=47
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=FFFFFF
+[Layer19]
+Name=VRAM divider
+Text=|
+PositionX=1357
+PositionY=8
+ExtentX=6
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=9273A8
+[Layer20]
+Name=GPU fan label
+Text=FAN
+PositionX=1365
+PositionY=8
+ExtentX=32
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=E5E5EA
+[Layer21]
+Name=GPU fan speed
+Text=<IF HasGpuFanRPM>%GpuFanRPM% RPM<ELSE>--<IF>
+PositionX=1400
+PositionY=8
+ExtentX=77
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=FFFFFF
+[Layer22]
+Name=FPS label
+Text=FPS
+PositionX=1492
+PositionY=8
+ExtentX=29
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=30D158
+[Layer23]
+Name=FPS
+Text=<FR>
+PositionX=1524
+PositionY=8
+ExtentX=38
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=FFFFFF
+[Layer24]
+Name=1% low label
+Text=1% LOW
+PositionX=1569
+PositionY=8
+ExtentX=62
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=E5E5EA
+[Layer25]
+Name=1% low
+Text=<IF LowFPS>%LowFPS%<ELSE>--<IF>
+PositionX=1633
+PositionY=8
+ExtentX=38
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=FFFFFF
+[Layer26]
+Name=Frametime label
+Text=FT
+PositionX=1674
+PositionY=8
+ExtentX=20
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=E5E5EA
+[Layer27]
+Name=Frametime
+Text=<FT> ms
+PositionX=1698
+PositionY=8
+ExtentX=68
+ExtentY=18
+ExtentOrigin=0
+Size=75
+TextColor=FFFFFF
+[Layer28]
+Name=Frametime graph
+Text=<G=Frametime,0,0,1,0,40,0>
+PositionX=1771
+PositionY=9
+ExtentX=58
+ExtentY=16
+ExtentOrigin=0
+TextColor=30D158
